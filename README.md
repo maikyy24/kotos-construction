@@ -1,6 +1,6 @@
 # Koto's Construction website (Vercel)
 
-Planned address: **https://koto.mikeanthony.work**
+Planned address: **https://www.kotosconstruction.com** (preview: kotos-construction.vercel.app)
 
 ```
 index.html              the whole site (Home, Reviews, Availability, Contact, Estimates & receipts)
