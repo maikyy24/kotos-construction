@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koto's Construction LLC</title>
+<meta name="description" content="Koto's Construction LLC: flooring, stairs, kitchens, drywall, trim and repairs across the Salt Lake Valley. Free on-site estimates.">
+<meta property="og:title" content="Koto's Construction LLC">
+<meta property="og:description" content="Flooring, stairs, kitchens, drywall and repairs in the Salt Lake Valley. Free on-site estimates.">
+<meta property="og:image" content="https://koto.mikeanthony.work/thumb.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean, bright, trustworthy local contractor — the finished room, not the mess.
+   IDEA: the logo's hand-drawn blue ring and drill spray, used as frames and markers.
+   PICTURE: his own stair photo cropped in a scribbled blue ring, dots spraying off it.
+   COLOUR and TYPE: white + logo sky blue #33aef0, deep blue for text accents; Antonio (logo's tall condensed) + Barlow.
+   LAYOUT: white header, hero with ring photo, stats strip, services, real-work gallery, process, contact; receipt tool tab. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1820);--ink:light-dark(#1f2328,#eef5fa);--mute:light-dark(#5a6470,#a8b6c2);
+--blue:#33aef0;--deep:light-dark(#0b6fa8,#7cccf7);--sky:light-dark(#eaf6fe,#11222d);
+--card:light-dark(#ffffff,#132530);--line:light-dark(#d5e9f6,#22394a);--field:light-dark(#fff,#0f1e28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6.4vw,64px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:22px;font-weight:600}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.sky{background:var(--sky)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+header{background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--blue)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Antonio;font-size:24px;font-weight:600;text-decoration:none}
+.logo .ring{width:46px;height:46px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;font-weight:600}
+nav a[aria-current=true]{background:var(--blue);color:#fff}
+nav a:not([aria-current=true]):hover{background:var(--sky)}
+.view[hidden]{display:none}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--deep);font-weight:700;margin-bottom:14px}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:16px -6px 0 -2px var(--blue),26px 2px 0 -3px var(--blue)}
+.tag{padding-left:0}
+.lead{font-size:19px;max-width:32em;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;font:600 16px Barlow,sans-serif;border:2px solid var(--blue);background:transparent;color:var(--deep);cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.gal button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.ringpic{position:relative;aspect-ratio:1;width:min(100%,520px);margin-inline:auto}
+.ringpic img{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:50%}
+.ringpic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.badge{position:absolute;left:-2%;bottom:6%;background:var(--bg);border:2px solid var(--blue);border-radius:14px;padding:10px 14px;box-shadow:0 10px 24px #0b6fa822}
+.badge b{font-family:Antonio;font-size:26px;color:var(--deep);display:block;line-height:1}
+.badge span{font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--blue);color:#fff}
+.facts div{padding:22px max(2vw,14px);border-right:1px solid #ffffff44}
+.facts b{display:block;font-family:Antonio;font-size:clamp(30px,3.6vw,42px);line-height:1}
+.facts span{font-size:15px}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.svc svg{width:52px;height:52px;margin-bottom:10px}
+.svc p{margin:0;color:var(--mute)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(220px,30vw,380px);gap:12px;margin-top:24px}
+.gal button{all:unset;display:block;cursor:zoom-in;position:relative;border-radius:16px;overflow:hidden;grid-column:span 2;background:var(--sky)}
+.gal button.wide{grid-column:span 4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:10px;bottom:10px;right:10px;background:#ffffffee;color:#1f2328;padding:6px 10px;border-radius:99px;font-size:14px;font-weight:600;width:fit-content}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1000px)}
+dialog::backdrop{background:#06131bdd}
+dialog img{max-height:84vh;border-radius:12px;margin:auto}
+dialog p{color:#fff;text-align:center;margin:10px 0 0}
+dialog .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1f2328;font-size:22px;cursor:pointer}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;border:3px solid var(--blue);color:var(--deep);display:grid;place-items:center;font-family:Antonio;font-size:22px;font-weight:700}
+.steps b{display:block}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pay span{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;font-size:15px;white-space:nowrap}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta .logoimg{width:min(100%,300px);margin-inline:auto;background:#fff;border-radius:50%}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute)}
+/* receipt tool */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel+.panel{margin-top:16px}
+.panel h3{font-size:20px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Barlow,sans-serif;padding:10px 11px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.seg{display:flex;border:2px solid var(--blue);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--deep);font:600 16px Barlow;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 72px 104px 44px;gap:8px;align-items:end;margin-bottom:8px}
+.item label{margin:0}
+.x{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.add{border-style:dashed;width:100%;margin-top:4px}
+.preview{position:sticky;top:90px}
+.paper{background:#fff;color:#1f2328;border-radius:10px;box-shadow:0 1px 0 #0001,0 14px 34px #0b6fa82a;overflow:hidden;font-size:14px}
+.paper .top{border-bottom:4px solid #33aef0;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.paper .top .who{display:flex;gap:12px;align-items:center}
+.paper .top img{width:64px;height:62px}
+.paper .top b{font-family:Antonio;font-size:20px;display:block}
+.paper .doc{text-align:right}
+.paper .doc b{font-family:Antonio;font-size:26px;color:#0b6fa8}
+.paper .body{padding:18px 20px}
+.paper .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.paper small{display:block;color:#6b7580;font-weight:700}
+.paper table{width:100%;border-collapse:collapse}
+.paper th{text-align:left;background:#33aef0;color:#fff;padding:7px 8px;font-weight:600}
+.paper td{padding:7px 8px;border-bottom:1px solid #dcebf5;vertical-align:top}
+.paper .n{text-align:right;white-space:nowrap}
+.tot{margin-left:auto;width:min(260px,100%);margin-top:10px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0;white-space:nowrap}
+.tot .big{border-top:2px solid #1f2328;margin-top:4px;padding-top:8px;font-family:Antonio;font-size:20px;font-weight:700}
+.tot .due{background:#eaf6fe;color:#0b6fa8;padding:6px 8px;border-radius:6px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{min-height:22px;font-size:14px;margin-top:8px}
+.msg.err{color:#c4321c}
+.topbar{background:var(--blue);color:#fff;font-size:15px}
+.topbar .wrap{display:flex;justify-content:flex-end;gap:6px 22px;flex-wrap:wrap;padding:6px max(5vw,16px)}
+.topbar a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600;white-space:nowrap;min-height:32px}
+.topbar svg,.ci svg{width:17px;height:17px;flex:none}
+.topbar .ph{font-weight:400;opacity:.85;font-size:13px}
+nav a.hide{display:none}
+/* reviews */
+.revs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:24px;align-items:start}
+.gscore{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.gscore b{display:block;font-family:Antonio;font-size:64px;line-height:1;color:var(--deep)}
+.stars{color:#f5b301;font-size:22px;letter-spacing:2px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.rev q{display:block;font-size:19px;quotes:"\201C" "\201D";margin:6px 0 14px}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{background:var(--sky);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+/* calendar */
+.calwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calhead h3{margin:0;font-size:28px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:transparent;color:var(--deep);font-size:20px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{text-align:center;font-size:13px;font-weight:700;color:var(--mute);padding-bottom:2px}
+.day{all:unset;box-sizing:border-box;min-height:clamp(52px,9vw,84px);border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative}
+.day:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.day .d{font-weight:700}
+.day small{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day.past{opacity:.4;cursor:default}
+.day.today{box-shadow:inset 0 0 0 2px var(--deep)}
+.day.open{background:#33aef0;border-color:#33aef0;color:#fff}
+.day.part{background:repeating-linear-gradient(135deg,#d3eefd 0 8px,#ffffff 8px 16px);border-color:#33aef0;color:#0b6fa8}
+.day.booked{background:light-dark(#eceff2,#24313b);color:var(--mute)}
+.day.booked .d{text-decoration:line-through}
+.day.sel{outline:3px solid #f5b301;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;border:1px solid #33aef0}
+.paint{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.paint button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.paint button[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
+.status{font-size:14px;color:var(--mute);min-height:20px}
+.upnext{list-style:none;padding:0;margin:8px 0 0}
+.upnext li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+/* contact */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.ccard{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none}
+.ccard .ci{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.ccard .ci svg{width:24px;height:24px}
+.ccard b{display:block;font-family:Antonio;font-size:26px;line-height:1.1;overflow-wrap:anywhere}
+.ccard small{color:var(--mute)}
+.ph-note{display:inline-block;background:#fff4cc;color:#6b5200;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+@media(max-width:900px){.calwrap,.revs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.day{padding:4px}.day small{display:none}.cal{gap:4px}.topbar .wrap{justify-content:center}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none;padding:8px 12px}}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.preview{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(200px,48vw,340px)}.gal button{grid-column:span 1}.gal button.wide{grid-column:span 2}}
+@media(max-width:600px){.hero .wrap,.split,.cta .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:minmax(0,1fr) 64px 92px 44px}.item .d{grid-column:1/-1}.paper .two{grid-template-columns:minmax(0,1fr)}.ringpic{width:min(100%,380px)}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:1400;animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1400}}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="drill" viewBox="0 0 64 64"><path d="M10 14h30l6 4h4v-2h2v8h-2v-2h-4l-6 4H32l-4 18h6v12H14V46h6l2-18H10z" fill="currentColor"/></symbol>
+</defs></svg>
+<header><div class="topbar"><div class="wrap"><a href="#" data-tel><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span data-phone></span></a><a href="#" data-mail><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.3L4.4 7H19.6zM4 8.6V17h16V8.6l-8 5.5z"/></svg><span data-email></span></a></div></div><div class="wrap">
+  <a class="logo" href="#home"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#33aef0" stroke-width="3" stroke-linecap="round"><path d="M86 30A42 42 0 1 0 90 56"/><path d="M84 27A40 41 0 1 0 92 52" opacity=".7"/></g><circle cx="90" cy="38" r="3" fill="#33aef0"/><circle cx="95" cy="44" r="2" fill="#33aef0"/><use href="#drill" x="26" y="26" width="48" height="48" color="currentColor"/></svg>Koto's Construction</a>
+  <nav><a href="#home">Home</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#availability">Availability</a><a href="#contact">Contact</a><a href="#receipts" id="navReceipts" class="hide">Estimates &amp; receipts</a></nav>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <span class="tag">&nbsp; &nbsp; &nbsp; Salt Lake Valley, Utah</span>
+      <h1>Floors, stairs, drywall and remodels, finished clean.</h1>
+      <p class="lead">Koto's Construction LLC is a local crew with 9 years in the trade. New flooring and stair treads, kitchen updates, trim, drywall and repairs, done on time and done right.</p>
+      <div class="btns"><a class="btn solid" href="#contact">Get a free estimate</a><a class="btn" href="#work">See our work</a></div>
+    </div>
+    <div class="ringpic">
+      <img src="img/stairs.jpg" alt="Staircase with new wood-look treads and risers, white walls and black handrail">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#33aef0" stroke-linecap="round">
+        <path class="draw" pathLength="1400" d="M88 28A44 44 0 1 0 94 54" stroke-width="1.2"/>
+        <path class="draw" pathLength="1400" d="M85 25A42.5 44 0 1 0 96 50" stroke-width=".8" opacity=".8"/>
+        <path class="draw" pathLength="1400" d="M90 31A45.5 43 0 1 0 93 58" stroke-width=".6" opacity=".7"/></g>
+        <g fill="#33aef0"><circle cx="91" cy="20" r="1.4"/><circle cx="95" cy="26" r=".9"/><circle cx="97" cy="33" r="1.6"/><circle cx="93" cy="35" r="1.1"/><circle cx="99" cy="38" r=".7"/><circle cx="94" cy="15" r=".5"/></g></svg>
+      <a class="badge" href="#reviews" style="text-decoration:none"><b>5.0★</b><span>Google reviews</span></a>
+    </div>
+  </div></div>
+  <div class="facts"><div><b>9 years</b><span>in business</span></div><div><b>67</b><span>hires on Thumbtack</span></div><div><b>5.0★</b><span>on Google</span></div><div><b>Free</b><span>on-site estimates</span></div></div>
+
+  <div class="band" id="services"><div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead" style="font-size:17px">One crew for the whole job, from the subfloor to the last piece of trim.</p>
+    <div class="grid" id="svcs"></div>
+  </div></div>
+
+  <div class="band sky" id="work"><div class="wrap">
+    <h2>Recent work</h2>
+    <p class="lead" style="font-size:17px">A full interior refresh: new wood-look flooring through every room, wrapped stairs, a kitchen update and fresh paint and trim. Tap a photo to see it larger.</p>
+    <div class="gal" id="gal"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap split">
+    <div><h2>How a job goes</h2>
+      <ol class="steps"><li><div><b>Reach out</b>Tell us what you need. We usually reply within minutes.</div></li><li><div><b>Free on-site estimate</b>We look at the job in person and give you a clear written estimate.</div></li><li><div><b>We get it done</b>On time and efficient, and we keep you posted the whole way.</div></li><li><div><b>Walkthrough and receipt</b>You check the work, then get an itemized receipt.</div></li></ol>
+    </div>
+    <div><h2>Why customers call us back</h2>
+      <p>Customers on Thumbtack keep pointing to the same things: quality work, fair prices, showing up on time and good communication. We're background checked and a Thumbtack Top Pro.</p>
+      <h3 style="margin-top:22px">Payment accepted</h3>
+      <div class="pay"><span>Cash</span><span>Check</span><span>Venmo</span><span>Zelle</span><span>Samsung Pay</span></div>
+    </div>
+  </div></div>
+
+  <div class="band sky" id="reviews"><div class="wrap">
+    <h2>What customers say</h2>
+    <div class="revs">
+      <div class="gscore"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5a13 13 0 0 1-19.5-6.9H4.6v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.9 28.2a13 13 0 0 1 0-8.4V14H4.6a22 22 0 0 0 0 19.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.3 3.3l6.3-6.3A22 22 0 0 0 4.6 14l7.3 5.7c1.7-5.1 6.5-8.9 12.1-8.9z"/></svg>
+        <b>5.0</b><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p style="margin:6px 0 16px;color:var(--mute)">5 reviews on Google<br>4.7★ from 31 reviews on Thumbtack</p>
+        <div class="btns" style="justify-content:center;margin-top:0"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Koto%27s+Construction+LLC+South+Salt+Lake+UT">Read all reviews</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Koto%27s+Construction+LLC+South+Salt+Lake+UT">Leave a review</a></div></div>
+      <div class="rev"><div class="stars" aria-label="5 stars">★★★★★</div>
+        <q>Really great work putting up drywall. They were great communicators, worked in a good time frame and did amazing work. Definitely recommend!</q>
+        <div class="who"><span class="av">K</span><div><b>Krista Buda</b><br><small style="color:var(--mute)">Google review</small></div></div>
+        <div class="chips"><span>Work quality</span><span>Drywall repair</span><span>Tile installation</span><span>Communication</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band cta"><div class="wrap">
+    <div><h2>Ready to start your project?</h2><p class="lead" style="font-size:17px">Serving the Salt Lake Valley: South Salt Lake, Salt Lake City, West Valley City and nearby. Check open days and reach out for a free estimate.</p>
+    <div class="btns"><a class="btn solid" href="#contact">Contact us</a><a class="btn" href="#availability">See availability</a></div></div>
+    <img class="logoimg" src="img/logo.png" alt="Koto's Construction logo">
+  </div></div>
+</section>
+
+<section class="view" id="v-availability" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Availability</h2>
+    <p class="lead" style="font-size:17px;margin-top:-4px" id="availLead">See which days we can start or come out for an estimate. Pick an open day and send us a request.</p>
+    <div class="calwrap">
+      <div>
+        <div class="calhead"><button class="iconbtn" id="prevM" aria-label="Previous month">‹</button><h3 id="mTitle"></h3><button class="iconbtn" id="nextM" aria-label="Next month">›</button></div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><span><i style="background:#33aef0"></i>Open</span><span><i style="background:repeating-linear-gradient(135deg,#d3eefd 0 4px,#fff 4px 8px)"></i>Partly open</span><span><i style="background:#eceff2;border-color:#c9d1d8"></i>Booked</span></div>
+        <p class="status" id="calStatus"></p>
+        <p><button type="button" class="btn" id="ownerBtn" style="min-height:40px;font-size:14px">Owner sign-in</button></p>
+        <form id="pinForm" class="panel" hidden style="max-width:360px"><label>Owner PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label><div class="actions" style="margin-top:0"><button class="btn solid" type="submit">Unlock editing</button><button class="btn" type="button" id="pinCancel">Cancel</button></div><p class="msg" id="pinMsg" role="status"></p></form>
+      </div>
+      <div class="panel" id="side">
+        <div id="editBox" hidden>
+          <h3>Set your availability</h3>
+          <p class="note" style="margin-top:-6px">Choose a status, then tap days on the calendar. Changes save for everyone.</p>
+          <div class="paint" role="group" aria-label="Status to apply"><button data-p="open">Open</button><button data-p="part">Partly</button><button data-p="booked">Booked</button><button data-p="">Clear</button></div>
+          <label>Note for the selected day<input id="dayNote" placeholder="e.g. Afternoons only" maxlength="60"></label>
+          <button class="btn" id="fillWeek" type="button" style="width:100%">Mark next 2 weeks' weekdays open</button>
+        </div>
+        <div id="dayBox"><h3 id="dayTitle">Pick a day</h3><p id="dayInfo" class="note" style="font-size:16px">Tap a day on the calendar to see if we're available.</p>
+          <a class="btn solid" id="reqDay" href="#contact" hidden>Request this day</a></div>
+        <h3 style="margin-top:20px">Next open days</h3><ul class="upnext" id="upnext"><li class="note">Nothing posted yet.</li></ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-contact" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Contact us</h2>
+    <p class="lead" style="font-size:17px;margin-top:-4px">Call, text or email for a free on-site estimate. We usually reply within minutes.</p>
+    <div class="cgrid">
+      <a class="ccard" href="#" data-tel><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></span><span><small>Call or text</small><b data-phone></b></span></a>
+      <a class="ccard" href="#" data-mail><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.3L4.4 7H19.6zM4 8.6V17h16V8.6l-8 5.5z"/></svg></span><span><small>Email</small><b data-email></b></span></a>
+    </div>
+    <p id="phNote" hidden><span class="ph-note">Placeholder contact info, real phone and email coming soon</span></p>
+    <div class="split">
+      <form class="panel" id="req" autocomplete="on">
+        <h3>Request an estimate</h3>
+        <div class="row"><label>Your name<input id="rName" autocomplete="name"></label><label>Phone<input id="rPhone" type="tel" autocomplete="tel"></label></div>
+        <div class="row"><label>Type of job<select id="rJob"><option>Flooring</option><option>Stairs</option><option>Kitchen</option><option>Drywall &amp; paint</option><option>Trim &amp; carpentry</option><option>Repairs &amp; handyman</option><option>Other</option></select></label><label>Preferred day<input id="rDate" type="date"></label></div>
+        <label>Tell us about the project<textarea id="rMsg" placeholder="Rooms, rough size, address or area"></textarea></label>
+        <div class="actions"><a class="btn solid" id="rSend" href="#">Email this request</a><button class="btn" type="button" id="rCopy">Copy message</button></div>
+        <p class="msg" id="rMsgOut" role="status"></p>
+      </form>
+      <div>
+        <h3>Other ways to reach us</h3>
+        <div class="btns" style="margin-top:8px"><a class="btn" href="https://www.facebook.com/p/Kotos-Construction-LLC-61571735550499/">Facebook</a><a class="btn" href="https://thumbtack.com/ut/salt-lake-city/play-equipment/kotos-construction-llc/service/445303647455264778">Thumbtack</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Koto%27s+Construction+LLC+South+Salt+Lake+UT">Google</a></div>
+        <h3 style="margin-top:24px">Service area</h3><p>South Salt Lake, Salt Lake City, West Valley City and the rest of the Salt Lake Valley.</p>
+        <h3>Payment accepted</h3><div class="pay"><span>Cash</span><span>Check</span><span>Venmo</span><span>Zelle</span><span>Samsung Pay</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-receipts" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Estimates &amp; receipts</h2>
+    <p class="note" style="font-size:16px;margin-top:-4px">Fill in the job, watch it build on the right, then download a PDF for the customer. Your draft is kept on this device.</p>
+    <div class="tool">
+      <form id="f" autocomplete="off">
+        <div class="seg" role="group" aria-label="Document type"><button type="button" data-t="ESTIMATE">Estimate</button><button type="button" data-t="RECEIPT">Receipt</button></div>
+        <div class="panel"><h3>Document</h3>
+          <div class="row"><label>Number<input id="num"></label><label>Date<input id="date" type="date"></label></div>
+          <div class="row"><label id="validL">Valid until<input id="valid" type="date"></label><label>Payment method<select id="method"><option value="">—</option><option>Cash</option><option>Check</option><option>Venmo</option><option>Zelle</option><option>Samsung Pay</option></select></label></div>
+        </div>
+        <div class="panel"><h3>Customer</h3>
+          <label>Name<input id="cName"></label>
+          <label>Job address<input id="cAddr"></label>
+          <div class="row"><label>Phone<input id="cPhone" type="tel"></label><label>Email<input id="cEmail" type="email"></label></div>
+        </div>
+        <div class="panel"><h3>Work &amp; materials</h3>
+          <div id="items"></div>
+          <button type="button" class="btn add" id="addItem">+ Add line</button>
+        </div>
+        <div class="panel"><h3>Totals</h3>
+          <div class="row"><label>Tax rate %<input id="tax" type="number" step="0.01" min="0"></label><label>Discount $<input id="disc" type="number" step="0.01" min="0"></label></div>
+          <label>Deposit / amount paid $<input id="paid" type="number" step="0.01" min="0"></label>
+          <label>Notes for the customer<textarea id="notes"></textarea></label>
+        </div>
+        <div class="panel"><h3>Your business info</h3>
+          <label>Business name<input id="bName"></label>
+          <div class="row"><label>Phone<input id="bPhone" type="tel"></label><label>Email<input id="bEmail" type="email"></label></div>
+          <label>Address / service area<input id="bAddr"></label>
+        </div>
+      </form>
+      <div class="preview">
+        <div class="paper" id="paper"></div>
+        <div class="actions"><button class="btn solid" id="pdf" type="button">Download PDF</button><button class="btn" id="dup" type="button">Turn estimate into receipt</button><button class="btn" id="new" type="button">New</button></div>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<dialog id="lb"><button class="close" aria-label="Close" id="lbx">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<footer><div class="wrap">© Koto's Construction LLC · Salt Lake Valley, UT · Google rating from the company's Google listing; Thumbtack figures from its public profile.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+const money=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const icon=p=>`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="#33aef0" stroke-width="2.4" stroke-dasharray="120 8 14 6"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4)">${p}</g></svg>`;
+const svcs=[
+ ['Flooring','Luxury vinyl plank and laminate installed room to room with clean transitions and new baseboards.','<path d="M8 30l14-8 14 8-14 8z M8 30v4l14 8 14-8v-4"/>'],
+ ['Stairs','Treads, risers and stair nosing wrapped to match your floors, plus handrails.','<path d="M8 36h8v-7h8v-7h8v-7h6"/>'],
+ ['Kitchens','Cabinets, backsplash, hardware and fixture updates.','<rect x="9" y="10" width="26" height="12"/><rect x="9" y="25" width="26" height="12"/><path d="M20 15h4M20 30h4"/>'],
+ ['Drywall & paint','Hanging, patching, taping, texture matching and fresh paint.','<rect x="10" y="9" width="24" height="26"/><path d="M22 9v26"/>'],
+ ['Trim & finish carpentry','Crown molding, wainscoting, baseboards and doors.','<path d="M8 12h28M8 16h28M12 16v20M32 16v20"/>'],
+ ['Repairs & handyman','Light fixtures, doors, drawer slides, small plumbing fixes and assembly.','<path d="M13 31l10-10M25 13a6 6 0 0 0 6 8l-4 4-8-8 4-4"/>']];
+$('svcs').innerHTML=svcs.map(s=>`<div class="svc">${icon(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const pics=[['kitchen','Kitchen: white shaker cabinets, subway backsplash, new flooring','wide'],['stairs-turn','Turning staircase wrapped in wood-look treads and risers',''],['living','Living room with new plank flooring, trim and recessed lights',''],['hall','Flooring carried through the hall, wainscoting and crown molding',''],['stairs','Straight stair run with matching nosing and handrail','']];
+$('gal').innerHTML=pics.map((p,i)=>`<button class="${p[2]}" data-i="${i}"><img src="img/${p[0]}.jpg" alt="${p[1]}"><span>${p[1].split(':')[0].split(' with')[0]}</span></button>`).join('');
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=pics[+b.dataset.i];$('lbi').src='img/'+p[0]+'.jpg';$('lbi').alt=p[1];$('lbc').textContent=p[1];try{$('lb').showModal()}catch(err){}});
+$('lbx').onclick=()=>$('lb').close();$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+
+/* contact placeholders: change these two lines when you have the real info */
+const CONTACT={phone:'(000) 000-0000',email:'email@example.com',placeholder:true};
+document.querySelectorAll('[data-phone]').forEach(e=>e.textContent=CONTACT.phone);
+document.querySelectorAll('[data-email]').forEach(e=>e.textContent=CONTACT.email);
+document.querySelectorAll('[data-tel]').forEach(e=>e.href='tel:'+CONTACT.phone.replace(/[^\d+]/g,''));
+document.querySelectorAll('[data-mail]').forEach(e=>e.href='mailto:'+CONTACT.email);
+$('phNote').hidden=!CONTACT.placeholder;
+
+/* routing */
+const VIEWS=['home','availability','contact','receipts'];
+const show=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
+ VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.setAttribute('aria-current',t===h||(!h&&t==='home'))});
+ if(v!=='home'||!h||h==='home')scrollTo(0,0);else{const t=document.getElementById(h);t&&t.scrollIntoView()}};
+addEventListener('hashchange',show);show();
+
+/* contact request */
+const reqText=()=>{const d=$('rDate').value;return `Hi Koto's Construction,\n\nI'd like a free estimate.\nName: ${$('rName').value}\nPhone: ${$('rPhone').value}\nJob: ${$('rJob').value}${d?'\nPreferred day: '+fd(d):''}\n\n${$('rMsg').value}`};
+const updReq=()=>{$('rSend').href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Estimate request: '+$('rJob').value)+'&body='+encodeURIComponent(reqText())};
+$('req').addEventListener('input',updReq);$('req').addEventListener('submit',e=>e.preventDefault());
+$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(reqText());$('rMsgOut').textContent='Copied. Paste it into a text or email to us.'}catch(e){$('rMsgOut').textContent='Copy is blocked here. Select the text and copy it by hand.'}};
+
+/* availability calendar */
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const LBL={open:'Open',part:'Partly open',booked:'Booked'};
+let cal={},canEditCal=false,calRef=null,paintMode='open',selDay=null,view=new Date();view.setDate(1);
+const todayKey=key(new Date());
+const drawCal=()=>{const y=view.getFullYear(),m=view.getMonth();
+ $('mTitle').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),e=cal[k]||{},past=k<todayKey;
+  h+=`<button class="day ${past?'past':''} ${e.s||''} ${k===todayKey?'today':''} ${k===selDay?'sel':''}" data-k="${k}" ${past?'disabled':''} aria-label="${fd(k)}${e.s?', '+LBL[e.s]:''}"><span class="d">${d}</span><small>${esc(e.n||(e.s?LBL[e.s]:''))}</small></button>`}
+ $('cal').innerHTML=h;
+ const now=new Date();$('prevM').disabled=y===now.getFullYear()&&m===now.getMonth();
+ const up=Object.keys(cal).filter(k=>k>=todayKey&&(cal[k].s==='open'||cal[k].s==='part')).sort().slice(0,6);
+ $('upnext').innerHTML=up.length?up.map(k=>`<li><span>${new Date(k+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</span><span style="color:var(--deep);font-weight:600">${esc(cal[k].n||LBL[cal[k].s])}</span></li>`).join(''):'<li class="note">No open days posted yet. Contact us to ask.</li>';
+ showDay()};
+const showDay=()=>{if(!selDay){return}const e=cal[selDay]||{};
+ $('dayTitle').textContent=new Date(selDay+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ $('dayInfo').textContent=e.s?LBL[e.s]+(e.n?' · '+e.n:''):'No availability posted for this day yet.';
+ $('reqDay').hidden=canEditCal||!(e.s==='open'||e.s==='part');$('dayNote').value=e.n||''};
+let saving=Promise.resolve(),saveT=null;
+const persist=()=>{if(!pin)return;clearTimeout(saveT);$('calStatus').textContent='Saving…';
+ saveT=setTimeout(()=>{const body={days:JSON.parse(JSON.stringify(cal)),updated:new Date().toISOString()};
+  saving=saving.then(()=>api('POST',body)).then(()=>$('calStatus').textContent='Saved. Visitors see this calendar.').catch(err=>{$('calStatus').textContent=err.message==='bad_pin'?'Your PIN was not accepted. Sign in again.':'Could not save. Check your connection and try again.'})},500)};
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;const k=b.dataset.k;selDay=k;
+ if(canEditCal){if(paintMode)cal[k]={...(cal[k]||{}),s:paintMode};else delete cal[k];persist()}drawCal()});
+$('prevM').onclick=()=>{view.setMonth(view.getMonth()-1);drawCal()};$('nextM').onclick=()=>{view.setMonth(view.getMonth()+1);drawCal()};
+document.querySelector('.paint').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;paintMode=b.dataset.p;document.querySelectorAll('.paint button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelector('.paint button').setAttribute('aria-pressed','true');
+$('dayNote').addEventListener('input',()=>{if(!selDay||!canEditCal)return;const v=$('dayNote').value.trim();cal[selDay]={...(cal[selDay]||{s:'open'})};if(v)cal[selDay].n=v;else delete cal[selDay].n;persist();drawCal()});
+$('fillWeek').onclick=()=>{const d=new Date();for(let i=0;i<14;i++){const k=key(d),w=d.getDay();if(w>0&&w<6&&!cal[k])cal[k]={s:'open'};d.setDate(d.getDate()+1)}persist();drawCal()};
+$('reqDay').onclick=()=>{$('rDate').value=selDay;updReq()};
+drawCal();
+$('calStatus').textContent='Loading availability…';
+let pin=null;try{pin=sessionStorage.getItem('koto-pin')}catch(e){}
+const api=async(method,body,check)=>{const r=await fetch('/api/availability'+(check?'?check=1':''),{method,headers:{'Content-Type':'application/json',...(pin?{'x-edit-pin':pin}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const j=await r.json().catch(()=>({}));if(r.status===401)throw new Error('bad_pin');if(!r.ok)throw new Error(j.error||'http_'+r.status);return j};
+const unlock=()=>{canEditCal=true;$('editBox').hidden=false;$('ownerBtn').hidden=true;$('pinForm').hidden=true;$('navReceipts').classList.remove('hide');
+ $('availLead').textContent='You can edit this calendar. Pick a status, then tap days. Visitors see the same calendar, but they can\'t change it.';drawCal()};
+const loadCal=async()=>{try{const j=await api('GET');const d=j&&j.days;cal=d&&typeof d==='object'?d:{};
+  for(const k in cal){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!LBL[cal[k]&&cal[k].s])delete cal[k];else if(cal[k].n)cal[k].n=String(cal[k].n).slice(0,60)}
+  $('calStatus').textContent='';drawCal()}
+ catch(e){$('calStatus').textContent=e.message==='storage_not_configured'?'The availability calendar is being set up. Contact us for open days.':'Availability can\'t be loaded right now. Contact us for open days.'}};
+$('ownerBtn').onclick=()=>{$('pinForm').hidden=false;$('pin').focus()};
+$('pinCancel').onclick=()=>{$('pinForm').hidden=true};
+$('pinForm').addEventListener('submit',async e=>{e.preventDefault();pin=$('pin').value.trim();$('pinMsg').textContent='Checking…';
+ try{await api('POST',null,true);try{sessionStorage.setItem('koto-pin',pin)}catch(e){}$('pinMsg').textContent='';unlock()}
+ catch(err){pin=null;$('pinMsg').textContent=err.message==='bad_pin'?'That PIN is not right.':'Could not check the PIN right now.';$('pinMsg').className='msg err'}});
+loadCal().then(()=>{if(pin)api('POST',null,true).then(unlock).catch(()=>{pin=null;try{sessionStorage.removeItem('koto-pin')}catch(e){}})});
+
+/* receipt state */
+const today=()=>new Date().toISOString().slice(0,10);
+const plus=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)};
+const KEY='koto-doc-v1',BKEY='koto-biz-v1';
+const fresh=()=>({type:'ESTIMATE',num:'EST-'+String(Date.now()).slice(-5),date:today(),valid:plus(today(),30),method:'',
+ cName:'Sarah Jensen',cAddr:'4821 W Lake Park Blvd, West Valley City, UT',cPhone:'(801) 555-0142',cEmail:'',
+ items:[{d:'Install LVP flooring, living room & hall (approx. 420 sq ft)',q:420,r:3.25},{d:'Wrap stairs: treads, risers & nosing',q:13,r:95},{d:'New baseboards & paint touch-up',q:1,r:450}],
+ tax:0,disc:0,paid:0,notes:'Sample estimate — replace with your job. Price includes materials listed and cleanup. 50% deposit to schedule.'});
+const bizDefault={bName:"Koto's Construction LLC",bPhone:'',bEmail:'',bAddr:'South Salt Lake, UT'};
+let st,biz;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+try{biz=JSON.parse(localStorage.getItem(BKEY))}catch(e){}
+st=st&&st.items?st:fresh();biz={...bizDefault,...(biz||{})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(BKEY,JSON.stringify(biz))}catch(e){}};
+const F=['num','date','valid','method','cName','cAddr','cPhone','cEmail','tax','disc','paid','notes'],B=['bName','bPhone','bEmail','bAddr'];
+const calc=()=>{const sub=st.items.reduce((a,i)=>a+(+i.q||0)*(+i.r||0),0);const disc=Math.min(+st.disc||0,sub);
+ const tax=(sub-disc)*(+st.tax||0)/100;const total=sub-disc+tax;const paid=+st.paid||0;return{sub,disc,tax,total,paid,due:total-paid}};
+
+const fill=()=>{F.forEach(k=>$(k).value=st[k]??'');B.forEach(k=>$(k).value=biz[k]??'');
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.type));
+ $('validL').style.display=st.type==='ESTIMATE'?'':'none';$('dup').style.display=st.type==='ESTIMATE'?'':'none';
+ renderItems();render()};
+const renderItems=()=>{$('items').innerHTML=st.items.map((i,n)=>`<div class="item" data-n="${n}">
+ <label class="d">Description<input data-k="d" value="${esc(i.d)}"></label>
+ <label>Qty<input data-k="q" type="number" step="any" min="0" value="${esc(i.q)}"></label>
+ <label>Rate $<input data-k="r" type="number" step="0.01" min="0" value="${esc(i.r)}"></label>
+ <button type="button" class="x" aria-label="Remove line" data-del="${n}">×</button></div>`).join('')};
+const render=()=>{const c=calc(),isE=st.type==='ESTIMATE';
+ const rows=st.items.filter(i=>i.d||+i.r).map(i=>`<tr><td>${esc(i.d)}</td><td class="n">${esc(i.q)}</td><td class="n">${money(i.r)}</td><td class="n">${money((+i.q||0)*(+i.r||0))}</td></tr>`).join('')||'<tr><td colspan="4" style="color:#6b7580">Add a line on the left</td></tr>';
+ $('paper').innerHTML=`<div class="top"><div class="who"><img src="img/logo.png" alt=""><div><b>${esc(biz.bName)}</b>${[biz.bAddr,biz.bPhone,biz.bEmail].filter(Boolean).map(esc).join('<br>')}</div></div>
+ <div class="doc"><b>${st.type}</b><br>No. ${esc(st.num)}<br>${fd(st.date)}</div></div>
+ <div class="body"><div class="two"><div><small>${isE?'Prepared for':'Billed to'}</small>${[st.cName,st.cAddr,st.cPhone,st.cEmail].filter(Boolean).map(esc).join('<br>')||'—'}</div>
+ <div><small>${isE?'Valid until':'Payment method'}</small>${isE?fd(st.valid)||'—':esc(st.method)||'—'}</div></div>
+ <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="tot"><div><span>Subtotal</span><span>${money(c.sub)}</span></div>${c.disc?`<div><span>Discount</span><span>−${money(c.disc)}</span></div>`:''}
+ ${+st.tax?`<div><span>Tax (${esc(st.tax)}%)</span><span>${money(c.tax)}</span></div>`:''}<div class="big"><span>Total</span><span>${money(c.total)}</span></div>
+ ${c.paid?`<div><span>${isE?'Deposit':'Paid'}</span><span>−${money(c.paid)}</span></div><div class="due"><span>Balance due</span><span>${money(c.due)}</span></div>`:''}</div>
+ ${st.notes?`<p style="margin:14px 0 0;white-space:pre-wrap"><small>Notes</small>${esc(st.notes)}</p>`:''}
+ <p style="margin:14px 0 0;color:#6b7580;font-size:12px">Thank you for your business!</p></div>`;save()};
+
+$('f').addEventListener('input',e=>{const t=e.target,it=t.closest('.item');
+ if(it){st.items[+it.dataset.n][t.dataset.k]=t.value}else if(F.includes(t.id))st[t.id]=t.value;else if(B.includes(t.id))biz[t.id]=t.value;render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('click',e=>{const d=e.target.dataset;
+ if(d.t){st.type=d.t;if(d.t==='RECEIPT'&&st.num.startsWith('EST-'))st.num=st.num.replace('EST-','RCT-');if(d.t==='ESTIMATE'&&st.num.startsWith('RCT-'))st.num=st.num.replace('RCT-','EST-');fill()}
+ if(d.del!==undefined){st.items.splice(+d.del,1);if(!st.items.length)st.items.push({d:'',q:1,r:0});renderItems();render()}});
+$('addItem').onclick=()=>{st.items.push({d:'',q:1,r:0});renderItems();render();const l=$('items').lastElementChild;l&&l.querySelector('input').focus()};
+$('dup').onclick=()=>{st.type='RECEIPT';st.num=st.num.replace('EST-','RCT-');st.date=today();fill();say('Converted to a receipt. Set the payment method and amount paid.')};
+$('new').onclick=()=>{const n=fresh();n.cName=n.cAddr=n.cPhone=n.notes='';n.items=[{d:'',q:1,r:0}];st=n;fill();say('Started a new estimate.')};
+const say=(t,err)=>{$('msg').textContent=t;$('msg').className='msg'+(err?' err':'')};
+
+/* logo for the PDF */
+let logoData=null;
+fetch('img/logo.png').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>logoData=d).catch(()=>{});
+
+const buildPdf=()=>{const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'letter'});
+ const W=612,M=44,c=calc(),isE=st.type==='ESTIMATE';let y;
+ let tx=M;if(logoData){try{doc.addImage(logoData,'PNG',M,24,78,76);tx=M+90}catch(e){}}
+ doc.setTextColor(31,35,40);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(biz.bName||'',tx,50);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);[biz.bAddr,biz.bPhone,biz.bEmail].filter(Boolean).forEach((l,i)=>doc.text(l,tx,66+i*13));
+ doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(11,111,168);doc.text(st.type,W-M,50,{align:'right'});
+ doc.setTextColor(31,35,40);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('No. '+st.num,W-M,68,{align:'right'});doc.text(fd(st.date),W-M,81,{align:'right'});
+ doc.setFillColor(51,174,240);doc.rect(M,112,W-2*M,3,'F');
+ y=142;doc.setFontSize(9);doc.setTextColor(107,117,128);doc.setFont('helvetica','bold');doc.text(isE?'PREPARED FOR':'BILLED TO',M,y);doc.text(isE?'VALID UNTIL':'PAYMENT METHOD',330,y);
+ doc.setTextColor(31,35,40);doc.setFont('helvetica','normal');doc.setFontSize(11);
+ const cl=[st.cName,st.cAddr,st.cPhone,st.cEmail].filter(Boolean);(cl.length?cl:['—']).forEach((l,i)=>doc.text(doc.splitTextToSize(l,260)[0],M,y+16+i*14));
+ doc.text(isE?(fd(st.valid)||'—'):(st.method||'—'),330,y+16);
+ y+=16+Math.max(cl.length,1)*14+18;
+ const cols=[M,370,450,W-M];
+ const head=()=>{doc.setFillColor(51,174,240);doc.rect(M,y,W-2*M,22,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(10);
+  doc.text('Description',M+8,y+15);doc.text('Qty',cols[1]+30,y+15,{align:'right'});doc.text('Rate',cols[2]+50,y+15,{align:'right'});doc.text('Amount',cols[3]-8,y+15,{align:'right'});y+=22;doc.setTextColor(31,35,40);doc.setFont('helvetica','normal')};
+ head();
+ st.items.filter(i=>i.d||+i.r).forEach(i=>{const lines=doc.splitTextToSize(i.d||'',300);const h=Math.max(lines.length*13+10,24);
+  if(y+h>700){doc.addPage();y=M;head()}
+  doc.text(lines,M+8,y+16);doc.text(String(i.q),cols[1]+30,y+16,{align:'right'});doc.text(money(i.r),cols[2]+50,y+16,{align:'right'});doc.text(money((+i.q||0)*(+i.r||0)),cols[3]-8,y+16,{align:'right'});
+  y+=h;doc.setDrawColor(220,235,245);doc.line(M,y,W-M,y)});
+ if(y>560){doc.addPage();y=M}
+ y+=20;const L=360,R=W-M;const line=(a,b,bold)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.text(a,L,y);doc.text(b,R,y,{align:'right'});y+=17};
+ doc.setFontSize(11);line('Subtotal',money(c.sub));if(c.disc)line('Discount','-'+money(c.disc));if(+st.tax)line(`Tax (${st.tax}%)`,money(c.tax));
+ doc.setDrawColor(31,35,40);doc.setLineWidth(1.5);doc.line(L,y-8,R,y-8);y+=6;doc.setFontSize(14);line('Total',money(c.total),1);doc.setFontSize(11);
+ if(c.paid){line(isE?'Deposit':'Paid','-'+money(c.paid));doc.setFillColor(234,246,254);doc.rect(L-8,y-13,R-L+16,22,'F');doc.setTextColor(11,111,168);line('Balance due',money(c.due),1);doc.setTextColor(31,35,40)}
+ if(st.notes){y+=16;if(y>680){doc.addPage();y=M}doc.setFontSize(9);doc.setTextColor(107,117,128);doc.setFont('helvetica','bold');doc.text('NOTES',M,y);
+  doc.setTextColor(31,35,40);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(doc.splitTextToSize(st.notes,W-2*M),M,y+14)}
+ doc.setFillColor(51,174,240);doc.rect(0,772,W,20,'F');doc.setFontSize(10);doc.setTextColor(107,117,128);doc.text('Thank you for your business!',W/2,756,{align:'center'});
+ return doc};
+
+$('pdf').onclick=async()=>{if(!window.jspdf){say('The PDF tool is still loading. Try again in a moment.',1);return}
+ const doc=buildPdf();const name=`${st.type==='ESTIMATE'?'Estimate':'Receipt'}-${(st.num||'').replace(/[^\w-]/g,'')}-${(st.cName||'customer').replace(/[^\w]+/g,'_')}.pdf`;
+ const blob=doc.output('blob');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();say('PDF downloaded: '+name)}catch(e){say('Your browser blocked the download.',1)}};
+fill();
+}
+</script>
+</body>
+</html>
